@@ -234,3 +234,9 @@ button { font: inherit; }
   .country-choices { align-items: start; flex-direction: column; }
   .country-choices a { min-width: 11.5rem; }
 }
+.ug-private { color: var(--ink); font-size: .88rem; font-weight: 550; margin-left: auto; text-underline-offset: .25em; white-space: nowrap; }
+@media (max-width: 400px) {
+  .ug-head { gap: .6rem; width: calc(100% - 1.5rem); }
+  .ug-brand { gap: .38rem; }
+  .ug-menu summary { padding-inline: .5rem; }
+}
