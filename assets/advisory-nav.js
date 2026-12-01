@@ -1,17 +1,33 @@
-const mobileMenu = document.querySelector(".mobile-nav");
-if (mobileMenu) {
-  const toggle = mobileMenu.querySelector("summary");
-  document.addEventListener("keydown", (event) => {
-    if (event.key === "Escape" && mobileMenu.open) {
-      mobileMenu.open = false;
-      toggle.focus();
+const siteHeader = document.querySelector(".site-masthead");
+
+if (siteHeader) {
+  const disclosures = siteHeader.querySelectorAll("[data-nav-disclosure]");
+
+  function closeMenusOutside(target) {
+    for (const disclosure of disclosures) {
+      if (disclosure.open && !disclosure.contains(target)) disclosure.open = false;
     }
-  });
+  }
+
   document.addEventListener("click", (event) => {
-    if (mobileMenu.open && (!mobileMenu.contains(event.target) || event.target.closest("a"))) {
-      mobileMenu.open = false;
+    if (!(event.target instanceof Element)) return;
+    const link = event.target.closest("a[href]");
+    closeMenusOutside(link ? null : event.target);
+  });
+
+  document.addEventListener("focusin", (event) => closeMenusOutside(event.target));
+
+  document.addEventListener("keydown", (event) => {
+    if (event.key !== "Escape") return;
+    const openMenu = siteHeader.querySelector("[data-nav-disclosure][open]");
+    if (openMenu) {
+      event.preventDefault();
+      openMenu.open = false;
+      openMenu.querySelector("summary").focus({ preventScroll: true });
     }
   });
+
+  window.matchMedia("(max-width: 56rem)").addEventListener?.("change", () => closeMenusOutside(null));
 }
 
 const gallery = document.getElementById("cover-gallery");
