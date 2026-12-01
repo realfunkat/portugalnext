@@ -240,3 +240,40 @@ button { font: inherit; }
   .ug-brand { gap: .38rem; }
   .ug-menu summary { padding-inline: .5rem; }
 }
+
+/* The practical guides share the advisory's type, colours and Algarve photography. */
+:root {
+  --font: "Instrument Sans", "Helvetica Neue", Arial, sans-serif;
+  --ink: #202d28;
+  --body: #3c4740;
+  --muted: #5b6258;
+  --link: #345340;
+  --rule: #c8c7b6;
+  --tint: #eeeee1;
+}
+body { background: #f8f5ee; -webkit-font-smoothing: antialiased; }
+.ug-header { background: #f8f5ee; }
+.ug-brand .wordmark { font: 400 1.78rem/1 "Caslon Display", Georgia, serif; letter-spacing: -.04em; white-space: nowrap; }
+.ug-brand .wordmark i { font: italic 500 1em/1 "Garamond Italic", Georgia, serif; letter-spacing: -.06em; }
+.ug-team, .ug-private { font-size: .89rem; color: var(--ink); font-weight: 550; }
+.ug-team { margin-left: auto; }
+.ug-private { margin-left: .45rem; }
+.ug-hero { background: #17373e url("journal/lagos-cove-from-above.webp") right 52% / 54% auto no-repeat; }
+.ug-hero::before { background: linear-gradient(90deg, #17373e 0%, #17373e 44%, rgba(23,55,62,.7) 57%, rgba(19,48,52,.12) 85%); }
+.ug-hero h1 { font-family: "Caslon Display", Georgia, serif; max-width: 17ch; font-size: clamp(2.6rem,4.3vw,4.5rem); }
+.ug-hero p { max-width: min(62%, 62ch); }
+.ug-eyebrow { color: #dce5c9; }
+.ug-menu summary, .ug-copy { background: #fcfaf5; border-color: #a6ad9b; border-radius: 0; }
+.ug-side [aria-current="page"],.ug-mobile-panel [aria-current="page"] { background: #e8ebdf; }
+@media (max-width: 820px) {
+  .ug-team { display: none; }
+  .ug-private { margin-left: auto; }
+}
+@media (max-width: 600px) {
+  .ug-hero { background-size: 70% auto; }
+  .ug-hero::before { background: linear-gradient(90deg,#17373e 4%, rgba(23,55,62,.92) 43%, rgba(16,41,46,.60) 76%,rgba(15,33,36,.44)); }
+  .ug-hero p { max-width: 42ch; }
+  .ug-brand .wordmark { font-size: 1.56rem; }
+  .ug-head { gap: .7rem; }
+  .ug-private { font-size: .78rem; }
+}
