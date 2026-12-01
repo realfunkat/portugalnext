@@ -3,7 +3,7 @@
   position: relative;
   isolation: isolate;
   color: #fffdf5;
-  background: #193d43;
+  background: #14272c;
 }
 .residence-landscape,
 .residence-cover::after {
@@ -16,12 +16,12 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: 55% 32%;
+  object-position: 64% 52%;
 }
 .residence-cover::after {
   content: "";
-  background: linear-gradient(90deg, rgb(12 32 36 / .88) 0%, rgb(12 32 36 / .74) 32%, rgb(12 32 36 / .15) 65%, transparent 90%),
-              linear-gradient(0deg, rgb(12 28 30 / .64) 0%, transparent 20%);
+  background: linear-gradient(90deg, rgb(9 21 28 / .82), rgb(9 21 28 / .66) 32%, rgb(9 21 28 / .12) 59%, transparent 73%),
+              linear-gradient(0deg, rgb(9 21 28 / .5), transparent 20%);
 }
 .residence-cover-inner {
   min-height: clamp(32rem, 42vw, 40.5rem);
@@ -142,15 +142,15 @@
   .visit-layout { gap: 1.8rem; }
 }
 @media (max-width: 600px) {
-  .residence-cover-inner { min-height: 34rem; padding-block: 10rem 3.25rem; align-items: flex-end; }
-  .residence-landscape img { object-position: 50% 24%; }
-  .residence-cover::after {
-    background: linear-gradient(0deg, rgb(10 32 35 / .98) 0%, rgb(10 32 35 / .87) 28%, rgb(10 32 35 / .68) 51%, rgb(10 32 35 / .1) 76%, transparent);
-  }
+  .residence-landscape { display: block; position: relative; z-index: auto; }
+  .residence-landscape img { display: block; width: 100%; height: auto; aspect-ratio: 840 / 520; }
+  .residence-landscape::after { content: ""; position: absolute; inset: 60% 0 0; background: linear-gradient(transparent, rgb(9 21 28 / .47)); }
+  .residence-cover::after { display: none; }
+  .residence-cover-inner { min-height: 0; padding-block: 1.65rem 2.15rem; }
   .residence-opening h1 { margin: .7rem 0 .75rem; font-size: clamp(2.48rem, 9.9vw, 3.55rem); line-height: 1.06; }
   .residence-intro { font-size: 1.08rem; line-height: 1.45; }
   .residence-cta { margin-top: 1.2rem; }
-  .residence-location { left: 0; right: auto; bottom: .85rem; font-size: .72rem; }
+  .residence-location { top: -1.85rem; bottom: auto; right: 0; font-size: .72rem; }
   .residence-options, .residence-guides, .visit-layout { grid-template-columns: minmax(0, 1fr); }
   .residence-options { gap: 1.1rem; }
   .residence-options article { padding-top: .45rem; }
