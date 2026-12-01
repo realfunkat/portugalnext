@@ -265,3 +265,6 @@
   .mast-mobile > summary { gap: .45rem; font-size: .93rem; }
 }
 @media print { .site-masthead, .mast-skip { display: none; } }
+
+.mast-panel-list.mast-simple a { min-height: 46px; }
+.facts-home-link { margin-top: .8rem; }

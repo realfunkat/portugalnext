@@ -1,0 +1,76 @@
+.fact-layout {
+  display: grid;
+  grid-template-columns: minmax(12rem, 15rem) minmax(0, 45rem);
+  align-items: start;
+  gap: clamp(3rem, 8vw, 8rem);
+  padding-block: clamp(2.75rem, 5vw, 5rem);
+}
+.fact-side { position: sticky; top: 1.5rem; }
+.fact-side-inner { max-height: calc(100vh - 3rem); max-height: calc(100dvh - 3rem); overflow-y: auto; padding: .2rem .8rem .5rem .2rem; }
+.fact-label {
+  color: #536452;
+  font: 550 .88rem/1.4 var(--pn-text);
+  letter-spacing: .02em;
+}
+.fact-side .fact-label { color: #21362e; padding: 0 0 1rem .75rem; font-size: 1.03rem; }
+.fact-layout nav ul, .fact-reading ul, .fact-sources ul { list-style: none; padding: 0; margin: 0; }
+.fact-layout nav li { margin: 0; }
+.fact-layout nav li:nth-child(4) { border-top: 1px solid var(--line); margin-top: .45rem; padding-top: .45rem; }
+.fact-layout nav a {
+  display: flex;
+  align-items: center;
+  min-height: 2.58rem;
+  padding: .4rem .72rem;
+  border-left: 2px solid transparent;
+  color: var(--body);
+  text-decoration: none;
+  font: 450 1.02rem/1.35 var(--pn-text);
+}
+.fact-layout nav a[aria-current] { border-color: #456452; color: #233d31; background: #e9ede4; font-weight: 600; }
+.fact-layout nav a:hover { color: #21362e; background: #f0f1ea; }
+.fact-layout :is(a,summary):focus-visible, .team-directory a:focus-visible { outline: 2px solid #826643; outline-offset: 2px; }
+.fact-column { min-width: 0; }
+.fact-picker, .fact-mobile-prefix { display: none; }
+.fact-header { padding-bottom: clamp(1.7rem, 3vw, 2.6rem); border-bottom: 1px solid #a9b5a7; }
+.fact-header h1 { margin: .65rem 0 .9rem; max-width: 23ch; font-size: clamp(2.5rem,4.1vw,3.8rem); line-height: 1.07; }
+.fact-intro { max-width: 58ch; font: 400 clamp(1.13rem,1.4vw,1.33rem)/1.5 var(--pn-text); color: #3e5147; }
+.fact-section, .fact-reading, .fact-sources { padding-top: clamp(1.7rem,3vw,2.45rem); }
+.fact-section h2, .fact-reading h2, .fact-sources h2 { font: 550 clamp(1.31rem,1.65vw,1.57rem)/1.27 var(--pn-text); letter-spacing: -.017em; margin-bottom: .7rem; }
+.fact-section p, .fact-ledger dd { max-width: 65ch; font-size: 1.0625rem; line-height: 1.65; }
+.fact-section p + p { margin-top: .8rem; }
+.fact-ledger { margin-top: .9rem; border-block-start: 1px solid var(--line); }
+.fact-ledger > div { display: grid; grid-template-columns: minmax(7.6rem,.65fr) 1.85fr; gap: 1.5rem; padding-block: .9rem; border-block-end: 1px solid var(--line); }
+.fact-ledger dt { color: var(--ink); font: 550 1.04rem/1.5 var(--pn-text); }
+.fact-reading { margin-top: 2.4rem; border-top: 1px solid #a9b5a7; }
+.fact-reading a, .fact-sources a { color: #2f5543; text-underline-offset: .2em; text-decoration-thickness: 1px; }
+.fact-reading a { display: inline-block; padding: .28rem 0; }
+.fact-sources h2 { font-size: 1.03rem; }
+.fact-sources ul { display: flex; flex-wrap: wrap; column-gap: 1.15rem; row-gap: .6rem; }
+.fact-sources a, .fact-sources p { font-size: .9rem; }
+.fact-sources p { margin-top: .8rem; color: #5c675e; }
+.fact-next { display: block; margin-top: 2.6rem; padding-top: 1.1rem; border-top: 1px solid var(--line); color: var(--ink); text-decoration: none; }
+.fact-next > span { display: block; margin-bottom: .2rem; color: #586851; font-size: .84rem; }
+.fact-next strong { display: flex; gap: .9rem; align-items: center; font-weight: 550; }
+.fact-next:hover strong { text-decoration: underline; text-underline-offset: .22em; }
+@media (max-width: 52rem) {
+  .fact-layout { display: block; padding-top: .7rem; }
+  .fact-side { display: none; }
+  .fact-mobile-prefix { display: inline; }
+  .fact-picker { display: block; margin-bottom: 1.65rem; border-bottom: 1px solid var(--line); }
+  .fact-picker summary { display: flex; gap: .58rem; align-items: center; justify-content: space-between; list-style: none; padding-block: .68rem; color: #2e4d3c; min-height: 44px; cursor: pointer; font-weight: 550; }
+  .fact-picker summary::-webkit-details-marker { display: none; }
+  .fact-picker[open] summary .mast-chevron { transform: rotate(225deg); }
+  .fact-picker nav { margin-bottom: .7rem; }
+  .fact-picker nav a { min-height: 44px; }
+  .fact-header h1 { font-size: clamp(2.15rem,7.8vw,3rem); }
+  .fact-column { max-width: 45rem; margin: 0 auto; }
+}
+@media (max-width: 33rem) {
+  .fact-ledger > div { display: block; }
+  .fact-ledger dt { margin-bottom: .25rem; }
+}
+@media print {
+  .fact-layout { display: block; padding: 0; }
+  .fact-side, .fact-picker, .fact-next { display: none; }
+  .fact-section, .fact-reading, .fact-sources { padding-top: 1rem; }
+}
