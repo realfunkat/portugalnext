@@ -5,6 +5,16 @@ const sent = document.getElementById("sent");
 const emailAlternative = document.getElementById("email-alternative");
 const emailBase = emailAlternative.href.split("?")[0];
 
+// Follow an advisory link with the relevant option selected. All choices stay editable.
+const enquiryOptions = new URLSearchParams(window.location.search);
+if (!form.querySelector('input[name="Residence plans"]:checked')) {
+  for (const option of form.querySelectorAll("[data-residence]")) {
+    if (option.dataset.residence === enquiryOptions.get("residence")) option.checked = true;
+  }
+}
+const discoveryOption = form.querySelector('[data-interest="discovery"]');
+if (discoveryOption && enquiryOptions.get("interest") === "discovery") discoveryOption.checked = true;
+
 function emailDraft() {
   const labels = {name: "Full name", email: "Email", message: "Message"};
   const answers = [];

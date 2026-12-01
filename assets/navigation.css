@@ -99,7 +99,7 @@
   position: absolute;
   inset-block-start: calc(100% + .15rem);
   inset-inline-start: -1.2rem;
-  width: 14.2rem;
+  width: 15rem;
   padding: .55rem 1.2rem;
   border: 1px solid var(--mast-rule);
   background: #fffefa;
@@ -113,7 +113,7 @@
   text-decoration: none;
   font: 450 1rem/1.35 var(--pn-text);
 }
-.site-masthead .mast-flyout li:last-child {
+.site-masthead .mast-flyout li:nth-child(4) {
   margin-top: .25rem;
   padding-top: .25rem;
   border-top: 1px solid var(--mast-rule);
