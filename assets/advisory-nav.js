@@ -19,7 +19,8 @@ if (siteHeader) {
 
   document.addEventListener("keydown", (event) => {
     if (event.key !== "Escape") return;
-    const openMenu = siteHeader.querySelector("[data-nav-disclosure][open]");
+    const focusedMenu = event.target instanceof Element && event.target.closest("[data-nav-disclosure][open]");
+    const openMenu = focusedMenu || siteHeader.querySelector("[data-nav-disclosure][open]");
     if (openMenu) {
       event.preventDefault();
       openMenu.open = false;
@@ -27,7 +28,7 @@ if (siteHeader) {
     }
   });
 
-  window.matchMedia("(max-width: 56rem)").addEventListener?.("change", () => closeMenusOutside(null));
+  window.matchMedia("(max-width: 70rem)").addEventListener?.("change", () => closeMenusOutside(null));
 }
 
 const gallery = document.getElementById("cover-gallery");

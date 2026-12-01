@@ -113,7 +113,7 @@
   text-decoration: none;
   font: 450 1rem/1.35 var(--pn-text);
 }
-.site-masthead .mast-flyout li:nth-child(3) {
+.site-masthead .mast-flyout li:last-child {
   margin-top: .25rem;
   padding-top: .25rem;
   border-top: 1px solid var(--mast-rule);
@@ -173,7 +173,12 @@
 }
 .mast-skip:focus { transform: none; }
 
-@media (max-width: 56rem) {
+@media (min-width: 70rem) and (max-width: 78rem) {
+  .mast-bar { gap: 1.25rem; }
+  .mast-links { gap: 1.05rem; }
+  .site-masthead .mast-contact { padding-inline-start: 1rem; }
+}
+@media (max-width: 70rem) {
   :root { --mast-height: 4.45rem; }
   .mast-bar { gap: 1rem; }
   .mast-wordmark { font-size: 1.8rem; }
@@ -230,12 +235,15 @@
     margin-top: .9rem;
     padding-top: .45rem;
   }
-  .mast-guide-group {
-    border-top: 0;
-    border-bottom: 1px solid var(--mast-rule);
-    margin: 0 0 1rem;
-    padding: 0 0 .8rem;
+  .mast-guide-group > summary {
+    display: flex;
+    gap: .7rem;
+    align-items: center;
+    min-height: 44px;
+    font-size: 1rem;
+    color: var(--mast-ink);
   }
+  .mast-guide-group[open] > summary .mast-chevron { transform: translateY(.18rem) rotate(225deg); }
   .mast-chapter-list {
     display: grid;
     grid-template-columns: repeat(2, minmax(0,1fr));
