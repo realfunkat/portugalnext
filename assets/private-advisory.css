@@ -64,7 +64,7 @@ p + p { margin-top: .9rem; }
 .cover-copy { min-width: 0; }
 .cover h1 { margin: .65rem 0 1rem; font-size: clamp(2.85rem, 4.3vw, 4.4rem); line-height: 1.06; max-width: 16ch; }
 .cover-copy > p:not(.eyebrow) { max-width: 39ch; font-size: 1.125rem; line-height: 1.5; }
-.cover-copy .button { margin-top: 1.45rem; }
+.cover-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .55rem 1.25rem; margin-top: 1.45rem; }
 .cover-art {
   min-width: 0;
   display: grid;
@@ -231,7 +231,7 @@ legend { width: 100%; border-top: 1px solid var(--line); margin-bottom: .9rem; p
   .cover { grid-template-columns: minmax(0,1fr); gap: 1.6rem; padding-block: 1.9rem 1.45rem; }
   .cover h1 { font-size: clamp(2.5rem,7.6vw,3.3rem); }
   .cover-copy > p:not(.eyebrow) { max-width: 45ch; font-size: 1.0625rem; }
-  .cover-copy .button { margin-top: 1.05rem; }
+  .cover-actions { margin-top: 1.05rem; }
   .cover-art { column-gap: .7rem; }
   .cover-art img { object-position: 50% 55%; }
   .cover-art figcaption { font-size: .75rem; }
