@@ -271,11 +271,16 @@ html { scroll-padding-top: calc(var(--mast-height) + .75rem); }
   }
   .site-masthead .mast-consultation {
     gap: .45rem;
+    flex: 0 1 auto;
+    min-inline-size: 0;
     max-inline-size: 10rem;
     padding-inline: .55rem;
     font-size: .84rem;
   }
   .mast-consultation .mast-arrow { width: .85rem; }
+}
+@media (max-width: 23rem) {
+  .mast-consultation .mast-arrow { display: none; }
 }
 @media print { .site-masthead, .mast-skip { display: none; } }
 
