@@ -86,6 +86,7 @@ p + p { margin-top: .9rem; }
 .index-row:last-child { border-bottom: 1px solid #a9b09d; }
 .team-band { background: var(--atlantic); color: #edf1e7; padding-block: var(--section-space); }
 .team-teaser, .invite-grid { display: grid; grid-template-columns: 1.12fr .88fr; align-items: center; gap: clamp(2.5rem,8vw,9rem); }
+.discovery-invitation .invite-grid { align-items: start; }
 .team-band .eyebrow, .team-cover .eyebrow { color: #d0d6bc; }
 .team-band h2, .team-cover h1 { color: var(--white); }
 .team-band h2 { margin-top: .65rem; max-width: 22ch; text-wrap: balance; }
