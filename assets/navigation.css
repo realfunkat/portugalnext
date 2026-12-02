@@ -330,8 +330,9 @@ html { scroll-padding-top: calc(var(--mast-height) + .75rem); }
   }
 }
 @media (max-width: 23rem) {
+  .mast-bar { gap: .125rem; }
   .mast-brand { --wing-width: 1.75rem; --wing-gap: .22rem; }
-  .mast-wordmark { font-size: 1.38rem; }
+  .mast-wordmark { font-size: 1.3rem; }
   .mast-panel { width: 10rem; }
 }
 @media print { .site-masthead, .mast-skip { display: none; } }
