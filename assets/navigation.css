@@ -305,6 +305,7 @@ html { scroll-padding-top: calc(var(--mast-height) + .75rem); }
 }
 @media (36rem < width <= 45rem) {
   .mast-bar { gap: .45rem; }
+  .mast-search { min-inline-size: 0; }
   .mast-brand { --wing-width: 2.25rem; --wing-gap: .4rem; }
   .mast-wordmark { font-size: clamp(1rem, 2.5vw, 1.16rem); letter-spacing: .18em; }
 }
@@ -351,7 +352,8 @@ html { scroll-padding-top: calc(var(--mast-height) + .75rem); }
 }
 @media (max-width: 23rem) {
   .mast-bar { gap: .125rem; }
-  .mast-brand { --wing-width: 1.75rem; --wing-gap: .22rem; }
+  .mast-brand { --wing-width: 1.55rem; --wing-gap: .22rem; }
+  .site-masthead .mast-consultation { padding-inline: .25rem; }
   .mast-wordmark { font-size: clamp(.75rem, 3.65vw, .84rem); letter-spacing: .1em; }
   .mast-panel { width: 10rem; }
 }
