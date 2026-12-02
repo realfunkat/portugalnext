@@ -3,19 +3,21 @@
   --mast-gutter: clamp(1.25rem, 4.8vw, 4.5rem);
 }
 
+html { scroll-padding-top: calc(var(--mast-height) + .75rem); }
+
 .site-masthead {
   --mast-paper: #fbfaf7;
   --mast-ink: #233531;
   --mast-muted: #53625a;
   --mast-rule: #d5d9d0;
-  position: relative;
+  position: sticky;
+  top: 0;
   z-index: 12;
   background: var(--mast-paper);
   color: var(--mast-ink);
   font-family: var(--pn-text);
 }
 .site-masthead *, .site-masthead *::before, .site-masthead *::after { box-sizing: border-box; }
-.mast-reading { position: sticky; top: 0; }
 .mast-bar {
   width: min(calc(100% - 2 * var(--mast-gutter)), 76rem);
   min-height: var(--mast-height);
@@ -56,7 +58,7 @@
   outline: 2px solid #806345;
   outline-offset: 3px;
 }
-.mast-desktop { flex: 0 0 auto; }
+.mast-desktop { flex: 0 0 auto; margin-inline-start: auto; }
 .mast-links {
   display: flex;
   align-items: center;
@@ -118,28 +120,24 @@
   padding-top: .25rem;
   border-top: 1px solid var(--mast-rule);
 }
-.site-masthead .mast-contact {
-  position: relative;
-  padding-inline-start: clamp(1.2rem, 2.15vw, 2rem);
-}
-.mast-contact::before {
-  content: "";
-  position: absolute;
-  inset-inline-start: 0;
-  top: 50%;
-  height: 1.35rem;
-  border-inline-start: 1px solid #c7cdbf;
-  transform: translateY(-50%);
-}
-.mast-links > li > .mast-enquiry, .mast-panel .mast-enquiry {
+.site-masthead .mast-consultation {
   display: inline-flex;
+  flex: 0 0 auto;
   align-items: center;
-  gap: .68rem;
+  gap: .65rem;
   min-height: 44px;
-  color: #27453c;
-  font: 550 .975rem/1.35 var(--pn-text);
+  padding: .42rem .85rem;
+  border: 1px solid #24473e;
+  border-radius: 3px;
+  background: #24473e;
+  color: #fffdf5;
+  font: 550 .93rem/1.22 var(--pn-text);
   text-decoration: none;
-  white-space: nowrap;
+}
+.site-masthead .mast-consultation:hover {
+  border-color: #17382f;
+  background: #17382f;
+  color: #fffdf5;
 }
 .mast-arrow {
   position: relative;
@@ -176,7 +174,6 @@
 @media (min-width: 70rem) and (max-width: 78rem) {
   .mast-bar { gap: 1.25rem; }
   .mast-links { gap: 1.05rem; }
-  .site-masthead .mast-contact { padding-inline-start: 1rem; }
 }
 @media (max-width: 70rem) {
   :root { --mast-height: 4.45rem; }
@@ -184,7 +181,7 @@
   .mast-wordmark { font-size: 1.8rem; }
   .mast-description { font-size: .68rem; letter-spacing: .02em; }
   .mast-desktop { display: none; }
-  .mast-mobile { display: block; }
+  .mast-mobile { display: block; margin-inline-start: auto; }
   .mast-mobile > summary { gap: .58rem; font-size: .96rem; }
   .mast-menu-icon {
     display: inline-block;
@@ -230,7 +227,7 @@
     font: 550 .82rem/1.4 var(--pn-text);
     letter-spacing: .015em;
   }
-  .mast-panel-contact, .mast-guide-group {
+  .mast-guide-group {
     border-top: 1px solid var(--mast-rule);
     margin-top: .9rem;
     padding-top: .45rem;
@@ -258,11 +255,27 @@
   .mast-panel-groups > div + div { border-top: 1px solid var(--mast-rule); padding-top: 1rem; }
   .mast-panel-inner { padding-top: 1rem; }
 }
-@media (max-width: 23rem) {
-  .mast-bar { gap: .5rem; }
-  .mast-wordmark { font-size: 1.67rem; }
-  .mast-description { font-size: .64rem; }
-  .mast-mobile > summary { gap: .45rem; font-size: .93rem; }
+@media (max-width: 36rem) {
+  :root { --mast-gutter: .875rem; }
+  .mast-bar { gap: .4rem; }
+  .mast-wordmark { font-size: clamp(1.48rem, 5vw, 1.8rem); }
+  .mast-description { display: none; }
+  .mast-mobile > summary { width: 44px; justify-content: center; }
+  .mast-mobile > summary span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  .site-masthead .mast-consultation {
+    gap: .45rem;
+    max-inline-size: 10rem;
+    padding-inline: .55rem;
+    font-size: .84rem;
+  }
+  .mast-consultation .mast-arrow { width: .85rem; }
 }
 @media print { .site-masthead, .mast-skip { display: none; } }
 

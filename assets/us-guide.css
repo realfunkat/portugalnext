@@ -87,7 +87,7 @@ button { font: inherit; }
 .ug-side strong { display: block; padding: 0 .8rem .5rem; font-size: .875rem; font-weight: 600; }
 .ug-side nav { border-left: 1px solid var(--rule); }
 .ug-content { min-width: 0; max-width: 70ch; color: var(--body); }
-#guide-content { scroll-margin-top: var(--ug-reading-offset); }
+#guide-content { scroll-margin-top: .25rem; }
 #guide-content:focus { outline: none; }
 .ug-topic-title { display: none; }
 #guide-content:target .ug-topic-title { display: block; }
@@ -208,7 +208,7 @@ body { background: #fbfaf7; -webkit-font-smoothing: antialiased; }
   .ug-hero p { max-width: 42ch; }
 }
 
-.ug-content :is(h2,h3)[id] { scroll-margin-top: var(--ug-reading-offset); }
+.ug-content :is(h2,h3)[id] { scroll-margin-top: .25rem; }
 .ug-hero-link {
   display: inline-block;
   margin-top: 1rem;
