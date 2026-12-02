@@ -1,3 +1,11 @@
+@font-face {
+  font-family: "Instrument Sans";
+  src: url("type/instrument-sans.woff") format("woff");
+  font-style: normal;
+  font-weight: 400 600;
+  font-display: swap;
+}
+
 :root {
   --mast-height: 5.5rem;
   --mast-gutter: clamp(1.25rem, 4.8vw, 4.5rem);
@@ -42,10 +50,17 @@ html { scroll-padding-top: calc(var(--mast-height) + .75rem); }
   text-decoration: none;
 }
 .mast-brand:hover { color: var(--mast-ink); }
-.mast-wordmark {
-  font: 400 clamp(1.9rem, 2.45vw, 2.2rem)/1.02 var(--pn-display);
-  letter-spacing: -.045em;
+.mast-wordmark, .site-footer-brand {
+  font: 500 1rem/1 "Instrument Sans", "Helvetica Neue", Arial, sans-serif;
+  text-transform: uppercase;
+  letter-spacing: .24em;
+  word-spacing: .06em;
   white-space: nowrap;
+}
+.mast-wordmark {
+  font-size: clamp(1.35rem, 1.94vw, 1.85rem);
+  transform: scaleY(.8);
+  transform-origin: left center;
 }
 .mast-description {
   color: var(--mast-muted);
@@ -285,8 +300,13 @@ html { scroll-padding-top: calc(var(--mast-height) + .75rem); }
 @media (max-width: 70rem) {
   :root { --mast-height: 4.45rem; }
   .mast-bar { gap: 1rem; }
-  .mast-wordmark { font-size: 1.8rem; }
+  .mast-wordmark { font-size: 1.32rem; }
   .mast-description { font-size: .68rem; letter-spacing: .02em; }
+}
+@media (36rem < width <= 45rem) {
+  .mast-bar { gap: .45rem; }
+  .mast-brand { --wing-width: 2.25rem; --wing-gap: .4rem; }
+  .mast-wordmark { font-size: clamp(1rem, 2.5vw, 1.16rem); letter-spacing: .18em; }
 }
 @media (max-width: 700px) {
   :root { --mast-gutter: clamp(1.15rem, 5vw, 2rem); }
@@ -300,7 +320,7 @@ html { scroll-padding-top: calc(var(--mast-height) + .75rem); }
   :root { --mast-gutter: .875rem; }
   .mast-bar { gap: .4rem; }
   .mast-brand { --wing-width: clamp(1.75rem, 8.5vw, 2.65rem); --wing-gap: .35rem; }
-  .mast-wordmark { font-size: clamp(1.48rem, 5vw, 1.8rem); }
+  .mast-wordmark { font-size: clamp(.85rem, 3.65vw, 1.24rem); letter-spacing: .13em; }
   .mast-description { display: none; }
   .mast-menu > summary { width: 44px; justify-content: center; }
   .mast-menu > summary span {
@@ -332,7 +352,7 @@ html { scroll-padding-top: calc(var(--mast-height) + .75rem); }
 @media (max-width: 23rem) {
   .mast-bar { gap: .125rem; }
   .mast-brand { --wing-width: 1.75rem; --wing-gap: .22rem; }
-  .mast-wordmark { font-size: 1.3rem; }
+  .mast-wordmark { font-size: clamp(.75rem, 3.65vw, .84rem); letter-spacing: .1em; }
   .mast-panel { width: 10rem; }
 }
 @media print { .site-masthead, .mast-skip { display: none; } }
@@ -364,6 +384,7 @@ html { scroll-padding-top: calc(var(--mast-height) + .75rem); }
 }
 .site-footer a:focus-visible { outline: 2px solid #806345; outline-offset: 2px; }
 .site-footer a:hover { text-decoration: underline; text-underline-offset: .2em; }
-.site-footer-brand { font: 400 1.5rem/1.12 var(--pn-display); letter-spacing: -.04em; }
+.site-footer-brand { font-size: 1rem; }
+.site-footer-brand > span { display: inline-block; transform: scaleY(.8); }
 .site-footer-credits { display: flex; gap: 1rem; font: 450 .86rem/1.35 var(--pn-text); }
 @media print { .site-footer { display: none; } }
