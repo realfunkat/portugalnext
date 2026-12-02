@@ -214,7 +214,7 @@ html { scroll-padding-top: calc(var(--mast-height) + .75rem); }
 }
 .mast-skip:focus { transform: none; }
 
-@media (min-width: 70rem) and (max-width: 78rem) {
+@media (min-width: 70rem) and (max-width: 84rem) {
   .mast-bar { gap: 1.25rem; }
   .mast-links { gap: 1.05rem; }
 }
