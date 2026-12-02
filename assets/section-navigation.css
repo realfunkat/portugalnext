@@ -41,20 +41,6 @@
   .team-directory { display: none; }
   .enquiry-layout .form-aside { position: sticky; top: calc(var(--mast-height) + 1.2rem); }
 }
-@media screen and (min-width: 56rem) and (max-width: 70rem) {
-  :root { --mast-height: 6.5rem; }
-  .mast-bar {
-    min-height: var(--mast-height); display: grid;
-    grid-template-columns: 1fr auto auto; grid-template-rows: auto auto;
-    gap: 0 1rem; align-items: center;
-  }
-  .mast-brand { grid-column: 1; grid-row: 1; justify-self: start; }
-  .site-masthead .mast-consultation { grid-column: 2; grid-row: 1; }
-  .mast-search { grid-column: 3; grid-row: 1; }
-  .mast-mobile { display: none; }
-  .mast-desktop { display: block; grid-column: 1 / -1; grid-row: 2; margin: 0; }
-  .mast-links { justify-content: space-between; gap: .7rem; }
-}
 @media screen and (max-width: 55.999rem) {
   .life-section-layout > .section-sidebar, .team-section-layout > .section-sidebar, .enquiry-links { display: none; }
   .team-section-layout { display: contents; }
