@@ -12,8 +12,9 @@ if (!form.querySelector('input[name="Residence plans"]:checked')) {
     if (option.dataset.residence === enquiryOptions.get("residence")) option.checked = true;
   }
 }
-const discoveryOption = form.querySelector('[data-interest="discovery"]');
-if (discoveryOption && enquiryOptions.get("interest") === "discovery") discoveryOption.checked = true;
+for (const option of form.querySelectorAll("[data-interest]")) {
+  if (option.dataset.interest === enquiryOptions.get("interest")) option.checked = true;
+}
 
 function emailDraft() {
   const labels = {name: "Full name", email: "Email", message: "Message"};
