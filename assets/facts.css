@@ -5,8 +5,8 @@
   gap: clamp(3rem, 8vw, 8rem);
   padding-block: clamp(2.75rem, 5vw, 5rem);
 }
-.fact-side { position: sticky; top: 1.5rem; }
-.fact-side-inner { max-height: calc(100vh - 3rem); max-height: calc(100dvh - 3rem); overflow-y: auto; padding: .2rem .8rem .5rem .2rem; }
+.fact-side { position: sticky; top: calc(var(--mast-height) + 1.5rem); }
+.fact-side-inner { max-height: calc(100vh - var(--mast-height) - 3rem); max-height: calc(100dvh - var(--mast-height) - 3rem); overflow-y: auto; padding: .2rem .8rem .5rem .2rem; }
 .fact-label {
   color: #536452;
   font: 550 .88rem/1.4 var(--pn-text);
@@ -15,7 +15,14 @@
 .fact-side .fact-label { color: #21362e; padding: 0 0 1rem .75rem; font-size: 1.03rem; }
 .fact-layout nav ul, .fact-reading ul, .fact-sources ul { list-style: none; padding: 0; margin: 0; }
 .fact-layout nav li { margin: 0; }
-.fact-layout nav li:nth-child(4) { border-top: 1px solid var(--line); margin-top: .45rem; padding-top: .45rem; }
+.fact-layout nav ul:first-child li:nth-child(4) { border-top: 1px solid var(--line); margin-top: .45rem; padding-top: .45rem; }
+.fact-topic-group {
+  border-top: 1px solid var(--line);
+  margin: .75rem 0 .3rem;
+  padding: .85rem .72rem 0;
+  color: #536452;
+  font: 600 .85rem/1.4 var(--pn-text);
+}
 .fact-layout nav a {
   display: flex;
   align-items: center;
@@ -37,6 +44,9 @@
 .fact-section, .fact-reading, .fact-sources { padding-top: clamp(1.7rem,3vw,2.45rem); }
 .fact-section h2, .fact-reading h2, .fact-sources h2 { font: 550 clamp(1.31rem,1.65vw,1.57rem)/1.27 var(--pn-text); letter-spacing: -.017em; margin-bottom: .7rem; }
 .fact-section p, .fact-ledger dd { max-width: 65ch; font-size: 1.0625rem; line-height: 1.65; }
+.fact-header .fact-story-scene .scene-frame { aspect-ratio: 3 / 2; }
+.fact-section ul { max-width: 65ch; padding-inline-start: 1.25rem; }
+.fact-section li + li { margin-top: .55rem; }
 .fact-section p + p { margin-top: .8rem; }
 .fact-ledger { margin-top: .9rem; border-block-start: 1px solid var(--line); }
 .fact-ledger > div { display: grid; grid-template-columns: minmax(7.6rem,.65fr) 1.85fr; gap: 1.5rem; padding-block: .9rem; border-block-end: 1px solid var(--line); }
