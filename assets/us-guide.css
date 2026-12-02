@@ -41,7 +41,7 @@ button { font: inherit; }
 }
 .ug-side a { padding: .36rem .8rem; border-left: 2px solid transparent; }
 .ug-side a:hover { color: var(--ink); background: var(--tint); }
-.ug-side [aria-current="page"] {
+.ug-side :is([aria-current="page"], [aria-current="location"]) {
   border-color: var(--link);
   background: #edf3f6;
   color: var(--ink);
@@ -139,6 +139,7 @@ button { font: inherit; }
 .ug-prompt-head h3 { margin: 0; }
 .ug-copy { padding: .35rem .55rem; white-space: nowrap; }
 .ug-copy:hover { border-color: var(--link); }
+.ug-prompt[tabindex]:focus { outline: none; }
 .ug-prompt pre { margin: 0; padding: 1rem; white-space: pre-wrap; overflow-wrap: anywhere; font: 400 .9375rem/1.6 var(--font); }
 .ug-source-list { margin-top: 2rem; padding-top: .95rem; border-top: 1px solid var(--rule); font-size: .875rem; }
 .ug-source-list a { display: inline-block; margin: .25rem .8rem .25rem 0; }
@@ -201,7 +202,7 @@ body { background: #fbfaf7; -webkit-font-smoothing: antialiased; }
 .ug-hero p { max-width: min(62%, 62ch); }
 .ug-eyebrow { color: #dce5c9; font-size: .84rem; font-weight: 550; letter-spacing: .014em; text-transform: none; }
 .ug-copy { background: #fcfaf5; border-color: #a6ad9b; border-radius: 0; }
-.ug-side [aria-current="page"] { background: #e8ebdf; }
+.ug-side :is([aria-current="page"], [aria-current="location"]) { background: #e8ebdf; }
 @media (max-width: 600px) {
   .ug-hero { background-size: 70% auto; }
   .ug-hero::before { background: linear-gradient(90deg,#17373e 4%, rgba(23,55,62,.92) 43%, rgba(16,41,46,.60) 76%,rgba(15,33,36,.44)); }
