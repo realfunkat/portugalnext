@@ -2,6 +2,11 @@ const siteHeader = document.querySelector(".site-masthead");
 
 if (siteHeader) {
   const disclosures = siteHeader.querySelectorAll("[data-nav-disclosure]");
+  const search = siteHeader.querySelector(".mast-search");
+
+  search?.addEventListener("toggle", () => {
+    if (search.open) search.querySelector('input[type="search"]').focus({ preventScroll: true });
+  });
 
   function closeMenusOutside(target) {
     for (const disclosure of disclosures) {

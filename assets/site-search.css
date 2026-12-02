@@ -1,0 +1,17 @@
+.search-page {
+  max-width: 48rem;
+  min-height: 55vh;
+  padding-block: clamp(2.25rem, 6vw, 5rem);
+}
+.search-page h1 { margin-bottom: 1.4rem; }
+.search-form { max-width: 40rem; }
+.search-label { grid-column: 1 / -1; font-weight: 550; }
+#search-status:not(:empty) { margin-block: 1.4rem; color: #53625a; }
+#search-suggestions { margin-top: 2rem; }
+#search-suggestions h2 { font-size: 1.25rem; }
+#search-suggestions ul { display: flex; flex-wrap: wrap; gap: .5rem 1.25rem; margin: .65rem 0 0; padding: 0; list-style: none; }
+#search-suggestions a, #search-results a { color: #24473e; }
+#search-results { max-width: 40rem; margin: 1.4rem 0 0; padding: 0; list-style: none; }
+#search-results li { padding-block: .9rem; border-top: 1px solid #d5d9d0; }
+#search-results h2 { font-size: 1.15rem; }
+#search-results p { margin-top: .35rem; }
