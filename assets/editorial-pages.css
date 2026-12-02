@@ -25,17 +25,21 @@
 .story-link:hover { color: #795636; }
 
 /* A place at the table and the people who make the introductions. */
-.team-page { --page-width: 74rem; }
+.team-page {
+  --page-width: 76rem;
+  --team-columns: minmax(0, 2fr) minmax(0, 3fr);
+  --team-gap: clamp(2rem, 5vw, 5rem);
+}
 .team-cover { padding: 0; background: #153834; }
 .team-welcome {
   display: grid;
-  grid-template-columns: minmax(0, .88fr) minmax(0, 1.12fr);
-  max-width: 110rem;
-  margin-inline: auto;
+  --edge: max(var(--gutter), calc((100% - var(--page-width)) / 2));
+  grid-template-columns: var(--edge) minmax(0, 2fr) var(--team-gap) minmax(0, 3fr) var(--edge);
 }
 .team-welcome-copy {
   align-self: center;
-  padding: clamp(2.3rem, 5vw, 5.7rem) clamp(2rem, 5.4vw, 6.2rem) clamp(2.3rem, 5vw, 5.7rem) max(var(--gutter), calc((100vw - 76rem) / 2));
+  grid-column: 2;
+  padding-block: clamp(2.3rem, 5vw, 5.7rem);
 }
 .team-cover h1 {
   max-width: 16ch;
@@ -47,7 +51,7 @@
 .team-cover .eyebrow { color: #dbcca4; }
 .team-cover .standfirst { color: #f3f1e8; max-width: 40ch; font: 400 clamp(1.08rem, 1.4vw, 1.26rem)/1.5 var(--pn-text); }
 .team-directory { gap: .3rem 1.25rem; margin-top: 1.25rem; }
-.team-scene { position: relative; min-height: clamp(24rem, 33vw, 34rem); }
+.team-scene { grid-column: 4 / -1; position: relative; min-height: clamp(24rem, 33vw, 34rem); }
 .team-scene .scene-frame { position: absolute; inset: 0; }
 .team-scene::after {
   content: ""; pointer-events: none; position: absolute; inset: auto 0 0;
@@ -57,23 +61,34 @@
   position: absolute; z-index: 1; bottom: 1rem; left: clamp(1.2rem, 2.6vw, 2.7rem); right: 1rem;
   color: #fff; text-shadow: 0 1px 3px #182018;
 }
-.team-page .leadership .shell, .team-page .invitation .shell { max-width: 47rem; }
 .team-page .leadership, .team-page .network, .team-page .invitation { padding-block: clamp(2.8rem, 5.2vw, 5.1rem); }
+.team-row, .network-spread {
+  display: grid;
+  grid-template-columns: var(--team-columns);
+  column-gap: var(--team-gap);
+  row-gap: clamp(1.5rem, 3vw, 2.5rem);
+  align-items: start;
+}
+.team-row .profile-name { display: block; margin: 0; }
+.profile-name .role { margin-top: .4rem; }
 .network-spread {
-  display: grid; grid-template-columns: minmax(0, .80fr) minmax(0, 1.2fr);
-  gap: clamp(2.4rem, 5.3vw, 5.9rem); align-items: center;
+  grid-template-areas: "photo intro" "specialists specialists";
 }
-.network-scene .scene-frame { aspect-ratio: 1 / 1.05; }
-.network-list { gap: 1.35rem clamp(1.25rem, 2.5vw, 2.3rem); }
+.network-intro { grid-area: intro; }
+.network-scene { grid-area: photo; }
+.network-scene .scene-frame { aspect-ratio: 1.9; }
+.network-list {
+  grid-area: specialists;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1.5rem clamp(1.4rem, 2.6vw, 2.5rem);
+  margin: 0;
+}
 .team-page .invitation { background: #e9eee8; }
-@media (min-width: 110rem) {
-  .team-welcome-copy { padding-left: 17rem; }
+@media (max-width: 64rem) {
+  .network-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
-@media (min-width: 721px) and (max-width: 59rem) {
-  .team-welcome-copy { padding-inline: var(--gutter) 1.8rem; }
-  .team-cover h1 { font-size: 3rem; }
-  .network-spread { grid-template-columns: minmax(0, .64fr) minmax(0, 1.36fr); gap: 2rem; }
-  .network-scene .scene-frame { aspect-ratio: 3 / 4; }
+@media (max-width: 42rem) {
+  .network-list { grid-template-columns: minmax(0, 1fr); }
 }
 
 /* An illustration beside the topic index and directly above the detailed reading. */
@@ -157,8 +172,8 @@
   .team-directory { flex-direction: row; gap: .2rem 1.2rem; margin-top: .55rem; }
   .team-scene { width: 100%; min-height: auto; aspect-ratio: 1.98; }
   .team-scene figcaption { bottom: .7rem; font-size: .76rem; }
-  .network-spread { gap: 1.5rem; }
-  .network-scene { grid-row: 2; }
+  .team-row, .network-spread { grid-template-columns: minmax(0, 1fr); gap: 1.15rem; }
+  .network-spread { grid-template-areas: "intro" "photo" "specialists"; }
   .network-scene .scene-frame { aspect-ratio: 1.85; }
   .team-page .leadership, .team-page .network, .team-page .invitation { padding-block: 2.35rem; }
   .chapter-spread, .enquiry-spread, .profile-head .place-spread { gap: 1.1rem; }
@@ -177,7 +192,7 @@
 }
 @media print {
   .scene, .edit-image, .reading-invitation, .story-link, .team-directory { display: none; }
-  .team-welcome, .network-spread, .chapter-spread, .profile-head .place-spread, .enquiry-spread, .edit-item { display: block; }
+  .team-welcome, .team-row, .network-spread, .chapter-spread, .profile-head .place-spread, .enquiry-spread, .edit-item { display: block; }
   .team-welcome-copy, .ug-hero-inner.chapter-spread, .profile-head .place-spread { padding: 0; }
   .team-cover, .team-cover .standfirst, .team-cover h1 { background: white; color: #111; }
 }
