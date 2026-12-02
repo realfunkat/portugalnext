@@ -28,12 +28,16 @@ html { scroll-padding-top: calc(var(--mast-height) + .75rem); }
   border-bottom: 1px solid var(--mast-rule);
 }
 .mast-brand {
+  --wing-width: clamp(3.5rem, 5vw, 4.5rem);
+  --wing-gap: clamp(.55rem, .8vw, .8rem);
   display: inline-flex;
   flex-direction: column;
   align-items: flex-start;
   flex: 0 0 auto;
   gap: .22rem;
   padding-block: .6rem;
+  padding-inline-start: calc(var(--wing-width) + var(--wing-gap));
+  background: url("/assets/portugal-next-wing.webp") left center / var(--wing-width) auto no-repeat;
   color: var(--mast-ink);
   text-decoration: none;
 }
@@ -295,6 +299,7 @@ html { scroll-padding-top: calc(var(--mast-height) + .75rem); }
 @media (max-width: 36rem) {
   :root { --mast-gutter: .875rem; }
   .mast-bar { gap: .4rem; }
+  .mast-brand { --wing-width: clamp(1.75rem, 8.5vw, 2.65rem); --wing-gap: .35rem; }
   .mast-wordmark { font-size: clamp(1.48rem, 5vw, 1.8rem); }
   .mast-description { display: none; }
   .mast-menu > summary { width: 44px; justify-content: center; }
@@ -325,6 +330,7 @@ html { scroll-padding-top: calc(var(--mast-height) + .75rem); }
   }
 }
 @media (max-width: 23rem) {
+  .mast-brand { --wing-width: 1.75rem; --wing-gap: .22rem; }
   .mast-wordmark { font-size: 1.38rem; }
   .mast-panel { width: 10rem; }
 }
