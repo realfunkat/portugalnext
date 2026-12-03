@@ -1,8 +1,8 @@
 @font-face {
-  font-family: "Marcellus";
-  src: url("type/marcellus-regular.ttf") format("truetype");
+  font-family: "Jost";
+  src: url("type/jost.ttf") format("truetype");
   font-style: normal;
-  font-weight: 400;
+  font-weight: 100 900;
   font-display: swap;
 }
 
@@ -50,8 +50,9 @@ html { scroll-padding-top: calc(var(--mast-height) + .75rem); }
   text-decoration: none;
 }
 .mast-brand:hover { color: var(--mast-ink); }
-.mast-wordmark, .site-footer-brand {
-  font: 400 1rem/1.05 "Marcellus", Georgia, serif;
+.mast-wordmark, .site-footer a.site-footer-brand {
+  font: 570 1rem/1.05 "Jost", "Helvetica Neue", Arial, sans-serif;
+  color: #171816;
   font-kerning: normal;
   text-transform: uppercase;
   letter-spacing: normal;
@@ -384,6 +385,6 @@ html { scroll-padding-top: calc(var(--mast-height) + .75rem); }
 }
 .site-footer a:focus-visible { outline: 2px solid #806345; outline-offset: 2px; }
 .site-footer a:hover { text-decoration: underline; text-underline-offset: .2em; }
-.site-footer-brand { font-size: 1.2rem; }
+.site-footer a.site-footer-brand { font-size: 1.2rem; }
 .site-footer-credits { display: flex; gap: 1rem; font: 450 .86rem/1.35 var(--pn-text); }
 @media print { .site-footer { display: none; } }
