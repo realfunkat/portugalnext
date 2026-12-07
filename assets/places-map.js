@@ -52,7 +52,7 @@
         let page = snapshots.get(requestedPath);
         if (!page) {
           profile().setAttribute('aria-busy', 'true');
-          const response = await fetch(requestedPath, {signal:request.signal});
+          const response = await fetch(requestedPath, {signal:request.signal, cache:'no-cache'});
           if (!response.ok) throw new Error('Area unavailable');
           page = snapshot(new DOMParser().parseFromString(await response.text(), 'text/html'));
           if (page.article?.dataset.place !== slug) throw new Error('Unexpected area');

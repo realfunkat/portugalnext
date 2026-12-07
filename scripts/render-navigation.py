@@ -40,8 +40,8 @@ def link(label, url, current):
 
 def subjects(surface, current):
     anchor = ' id="where-to-live"' if surface == 'home' else ''
-    active = ' aria-current="location"' if current.startswith('/places/') else ''
-    sections = [f'<a class="subject subject-page" href="/places/"{anchor}{active}>Where to live</a>']
+    active = ' aria-current="location"' if (current == '/where-to-live/' or current.startswith('/places/')) else ''
+    sections = [f'<a class="subject subject-page" href="/where-to-live/"{anchor}{active}>Where to live</a>']
     for slug, title, groups in SUBJECTS:
         blocks = []
         for region, topics in groups:
