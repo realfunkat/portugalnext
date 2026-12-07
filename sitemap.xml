@@ -10,16 +10,7 @@
     <loc>https://portugalnext.com/our-services/</loc>
   </url>
   <url>
-    <loc>https://portugalnext.com/buying-your-home/</loc>
-  </url>
-  <url>
-    <loc>https://portugalnext.com/planning-your-move/</loc>
-  </url>
-  <url>
     <loc>https://portugalnext.com/life-in-the-algarve/through-the-seasons/</loc>
-  </url>
-  <url>
-    <loc>https://portugalnext.com/places/</loc>
   </url>
   <url>
     <loc>https://portugalnext.com/life-in-the-algarve/yachting-and-marinas/</loc>
@@ -37,9 +28,6 @@
     <loc>https://portugalnext.com/life-in-the-algarve/shopping-and-design/</loc>
   </url>
   <url>
-    <loc>https://portugalnext.com/cost-of-living-and-taxes/</loc>
-  </url>
-  <url>
     <loc>https://portugalnext.com/life-in-the-algarve/lisbon-weekends/</loc>
   </url>
   <url>
@@ -50,48 +38,6 @@
   </url>
   <url>
     <loc>https://portugalnext.com/us/ai-prompts/</loc>
-  </url>
-  <url>
-    <loc>https://portugalnext.com/us/banking/</loc>
-  </url>
-  <url>
-    <loc>https://portugalnext.com/us/cost-of-living/</loc>
-  </url>
-  <url>
-    <loc>https://portugalnext.com/us/healthcare/</loc>
-  </url>
-  <url>
-    <loc>https://portugalnext.com/us/housing/</loc>
-  </url>
-  <url>
-    <loc>https://portugalnext.com/us/</loc>
-  </url>
-  <url>
-    <loc>https://portugalnext.com/us/moving/</loc>
-  </url>
-  <url>
-    <loc>https://portugalnext.com/us/on-the-ground/</loc>
-  </url>
-  <url>
-    <loc>https://portugalnext.com/us/pets/</loc>
-  </url>
-  <url>
-    <loc>https://portugalnext.com/us/places/</loc>
-  </url>
-  <url>
-    <loc>https://portugalnext.com/us/residence/</loc>
-  </url>
-  <url>
-    <loc>https://portugalnext.com/us/schools/</loc>
-  </url>
-  <url>
-    <loc>https://portugalnext.com/us/tax/</loc>
-  </url>
-  <url>
-    <loc>https://portugalnext.com/us/transport/</loc>
-  </url>
-  <url>
-    <loc>https://portugalnext.com/us/work/</loc>
   </url>
   <url>
     <loc>https://portugalnext.com/uk/</loc>
@@ -165,5 +111,9 @@
   <url>
     <loc>https://portugalnext.com/life-in-the-algarve/community-and-safety/</loc>
   </url>
-  <url><loc>https://portugalnext.com/life-in-the-algarve/</loc></url>
+  <url><loc>https://portugalnext.com/places/comparing-neighbourhoods/</loc></url>
+  <url><loc>https://portugalnext.com/buying-your-home/buying-process/</loc></url>
+  <url><loc>https://portugalnext.com/life-in-the-algarve/cost-of-living/</loc></url>
+  <url><loc>https://portugalnext.com/planning-your-move/personal-tax-residency/</loc></url>
+  <url><loc>https://portugalnext.com/planning-your-move/moving-checklist/</loc></url>
 </urlset>
