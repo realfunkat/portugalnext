@@ -5,22 +5,6 @@ import re
 
 ROOT = Path(__file__).resolve().parent.parent
 SUBJECTS = [
-    ('where-to-live', 'Where to live', [
-        ('Western Algarve', [
-            ('Burgau & Salema', '/places/burgau-and-salema/'),
-            ('Praia da Luz', '/places/praia-da-luz/'),
-            ('Lagos', '/places/lagos/'),
-            ('Palmares', '/places/palmares/')]),
-        ('Central Algarve', [
-            ('Carvoeiro', '/places/carvoeiro/'),
-            ('Vilamoura', '/places/vilamoura/'),
-            ('Vale do Lobo', '/places/vale-do-lobo/'),
-            ('Quinta do Lago', '/places/quinta-do-lago/')]),
-        ('Hills & eastern Algarve', [
-            ('Ombria', '/places/ombria/'),
-            ('Tavira', '/places/tavira/'),
-            ('Monte Rei', '/places/monte-rei/')]),
-        ('', [('Comparing neighbourhoods', '/places/comparing-neighbourhoods/')])]),
     ('buying-and-owning', 'Buying & owning a home', [('', [
         ('Choosing a property', '/buying-your-home/choosing-a-property/'),
         ('The buying process', '/buying-your-home/buying-process/'),
@@ -55,7 +39,9 @@ def link(label, url, current):
     return f'<a href="{url}"{marker}>{escape(label)}</a>'
 
 def subjects(surface, current):
-    sections = []
+    anchor = ' id="where-to-live"' if surface == 'home' else ''
+    active = ' aria-current="location"' if current.startswith('/places/') else ''
+    sections = [f'<a class="subject subject-page" href="/places/"{anchor}{active}>Where to live</a>']
     for slug, title, groups in SUBJECTS:
         blocks = []
         for region, topics in groups:

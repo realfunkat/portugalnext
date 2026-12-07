@@ -80,3 +80,11 @@ main.guide-page { display: block; padding-block: clamp(1.75rem,4vw,3.5rem); }
 .prompt-guide-body .ug-mobile-topics { display: block; margin-bottom: 1.4rem; }
 .prompt-guide-body .ug-mobile-topics nav { display: grid; padding: .5rem 1rem; }
 .prompt-guide-body .ug-mobile-topics a { min-height: 44px; display: flex; align-items: center; }
+
+.subject-page {
+  display: flex; align-items: center; justify-content: space-between;
+  min-height: 3.2rem; padding: .65rem .1rem;
+  color: #233b30; font: 520 1.05rem/1.35 var(--pn-text); text-decoration: none;
+}
+.subject-page:hover, .subject-page[aria-current] { text-decoration: underline; text-underline-offset: .23em; }
+.home-subjects .subject-page { min-height: 3.75rem; font-size: clamp(1.13rem,1.8vw,1.35rem); }
