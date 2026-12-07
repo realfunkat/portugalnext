@@ -5,12 +5,6 @@ import re
 
 ROOT = Path(__file__).resolve().parent.parent
 SUBJECTS = [
-    ('buying-and-owning', 'Buying & owning a home', [('', [
-        ('Choosing a property', '/buying-your-home/choosing-a-property/'),
-        ('The buying process', '/buying-your-home/buying-process/'),
-        ('Property taxes & running costs', '/buying-your-home/costs-and-taxes/'),
-        ('Banking & transfers', '/buying-your-home/banking/'),
-        ('Handover & home care', '/buying-your-home/home-care/')])]),
     ('life-in-the-algarve', 'Life in the Algarve', [('', [
         ('Healthcare', '/life-in-the-algarve/healthcare/'),
         ('Cost of living', '/life-in-the-algarve/cost-of-living/'),
@@ -42,6 +36,9 @@ def subjects(surface, current):
     anchor = ' id="where-to-live"' if surface == 'home' else ''
     active = ' aria-current="location"' if (current == '/where-to-live/' or current.startswith('/places/')) else ''
     sections = [f'<a class="subject subject-page" href="/where-to-live/"{anchor}{active}>Where to live</a>']
+    anchor = ' id="buying-and-owning"' if surface == 'home' else ''
+    active = ' aria-current="page"' if current == '/buying-your-home/' else ''
+    sections.append(f'<a class="subject subject-page" href="/buying-your-home/"{anchor}{active}>Buying &amp; owning a home</a>')
     for slug, title, groups in SUBJECTS:
         blocks = []
         for region, topics in groups:

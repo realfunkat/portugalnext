@@ -4,8 +4,10 @@ function revealGuideLocation() {
   const id = location.hash.slice(1);
   if (!id) return;
   const target = document.getElementById(id);
-  if (target?.matches('a#where-to-live')) {
-    location.replace(target.href);
+  if (target?.matches('a#where-to-live, a#buying-and-owning')) {
+    const destination = new URL(target.href);
+    destination.search = location.search;
+    location.replace(destination.href);
     return;
   }
   const disclosure = target?.closest('details');

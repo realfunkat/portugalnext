@@ -1,11 +1,12 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">
-<title>Handover &amp; home care | Portugal Next</title><link rel="canonical" href="https://portugalnext.com/buying-your-home/home-care/">
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Insurance &amp; home care | Portugal Next</title><link rel="canonical" href="https://portugalnext.com/buying-your-home/"><meta name="robots" content="noindex,follow">
 <script>
-const sections = {"your-season": "/life-in-the-algarve/through-the-seasons/", "type-of-home": "/buying-your-home/choosing-a-property/#managed-or-independent", "between-stays": "/buying-your-home/home-care/#between-stays", "dates": "/planning-your-move/residence-and-visas/"};
-const oldSection = location.hash.slice(1);
-const target = Object.hasOwn(sections, oldSection) ? sections[oldSection] : null;
-const [path, anchor] = target ? target.split("#") : ["/buying-your-home/home-care/", ""];
-location.replace(path + location.search + (anchor ? "#" + anchor : ""));
-</script><noscript><meta http-equiv="refresh" content="0; url=/buying-your-home/home-care/"></noscript></head>
-<body><main><h1>Handover &amp; home care</h1><a href="/buying-your-home/home-care/">Continue to the guide</a></main></body></html>
+const chapters = {"your-season": "/life-in-the-algarve/through-the-seasons/", "type-of-home": "/buying-your-home/#managed-or-independent", "dates": "/planning-your-move/residence-and-visas/", "between-stays": "/buying-your-home/#between-stays"};
+const section = location.hash.slice(1);
+const target = new URL(Object.hasOwn(chapters, section) ? chapters[section] : "/buying-your-home/#home-care", location.origin);
+target.search = location.search;
+location.replace(target.href);
+</script>
+<noscript><meta http-equiv="refresh" content="0;url=/buying-your-home/#home-care"></noscript></head>
+<body><main><a href="/buying-your-home/#home-care">Read insurance &amp; home care in the Algarve home guide</a></main></body></html>

@@ -1,0 +1,59 @@
+.home-guide-cover {
+  display: grid;
+  grid-template-columns: minmax(0, .86fr) minmax(0, 1.4fr);
+  align-items: center;
+  gap: clamp(2rem, 5vw, 5rem);
+  padding-block: clamp(1.7rem, 4vw, 3.8rem) clamp(1.5rem, 3vw, 2.8rem);
+}
+.home-guide-cover h1 {
+  margin-bottom: .85rem;
+  font-size: clamp(2.4rem, 4.1vw, 4.2rem);
+  line-height: 1.04;
+}
+.home-guide-cover p {
+  max-width: 39ch;
+  color: #384c40;
+  font: 400 clamp(1.1rem, 1.5vw, 1.3rem)/1.52 var(--pn-text);
+}
+.buying-cover-image .scene-frame { aspect-ratio: 2 / 1; }
+.buying-cover-image img { object-position: center 55%; }
+.home-guide-body { padding-block: 1.65rem 3.4rem; border-top: 1px solid #c7cfc2; }
+.home-guide-body .area-section h2 {
+  margin: 0 0 .75rem;
+  font: 510 clamp(1.55rem, 2.2vw, 1.95rem)/1.2 var(--pn-text);
+  color: #253e31;
+}
+.home-guide-body .area-section h3 {
+  margin: 1.2rem 0 .4rem;
+  font: 540 1.18rem/1.35 var(--pn-text);
+}
+.home-guide-body .area-reading ul {
+  padding-left: 1.25rem;
+  color: #384c40;
+  font: 400 1.08rem/1.6 var(--pn-text);
+}
+.home-guide-body .area-reading li { margin: .55rem 0; }
+.home-guide-body .area-reading a { color: #294d3d; text-underline-offset: .17em; }
+.home-guide-body .guide-table { max-width: 43rem; }
+.home-guide-body .guide-table td { font-variant-numeric: tabular-nums; }
+.home-guide-body .place-scene { margin: 1.15rem 0; }
+.home-guide-body .place-scene .scene-frame { aspect-ratio: 2.25; }
+.home-guide-body .guide-disclosure > :not(summary) { margin-block: .6rem 1rem; }
+.home-guide-body .price-comparison { padding-bottom: .4rem; }
+.home-guide-body .price-comparison label { color: #384c40; font: 500 1rem/1.5 var(--pn-text); }
+.home-guide-body .price-comparison :is(select,input) {
+  display: block; min-height: 44px; margin-top: .2rem; max-width: 100%; color: #244137;
+  border: 1px solid #afbaad; border-radius: 2px; background: #fffefa; font: inherit;
+}
+.home-guide-body .price-comparison output { font-weight: 600; }
+.home-guide-review { margin-top: 1.7rem; color: #556253; font: 400 .93rem/1.5 var(--pn-text); }
+@media (max-width: 48rem) {
+  .home-guide-cover { grid-template-columns: 1fr; gap: 1rem; }
+  .home-guide-cover h1 { font-size: clamp(2.3rem, 8.5vw, 3rem); }
+  .home-guide-body { border: 0; padding-top: 0; }
+  .home-guide-body .place-scene .scene-frame { aspect-ratio: 1.65; }
+}
+@media print {
+  .home-guide-cover { display: block; }
+  .buying-cover-image { max-width: 32rem; margin-top: 1rem; }
+}
