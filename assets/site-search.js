@@ -37,7 +37,7 @@ function rank(doc, terms, phrase) {
   const minimumMatches = terms.length > 2 ? Math.ceil(terms.length * .65) : terms.length;
   if (matched < minimumMatches) return 0;
   if (title.includes(phrase)) score += 8;
-  if (doc.url.startsWith("/facts/")) score += 2;
+  if (["/places/", "/buying-your-home/", "/life-in-the-algarve/", "/planning-your-move/"].some(prefix => doc.url.startsWith(prefix))) score += 2;
   return score;
 }
 
@@ -67,7 +67,7 @@ async function showResults(query) {
 
   status.textContent = "Searching…";
   try {
-    const response = await fetch("/assets/site-search-index.json?v=4");
+    const response = await fetch("/assets/site-search-index.json?v=5");
     if (!response.ok) throw new Error("Search index unavailable");
     const documents = await response.json();
     const matches = documents.map(doc => ({ doc, score: rank(doc, terms, phrase) }))

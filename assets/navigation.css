@@ -388,3 +388,5 @@ html { scroll-padding-top: calc(var(--mast-height) + .75rem); }
 .site-footer a.site-footer-brand { font-size: 1.2rem; }
 .site-footer-credits { display: flex; gap: 1rem; font: 450 .86rem/1.35 var(--pn-text); }
 @media print { .site-footer { display: none; } }
+
+.mast-simple .mast-secondary-start { border-top: 1px solid var(--mast-rule); margin-top: .45rem; padding-top: .4rem; }
