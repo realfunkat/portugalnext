@@ -68,3 +68,62 @@
   .map-place { padding:.28rem .4rem; }
 }
 @media print { .area-contents, .map-reset, .place-picker { display:none; } .area-columns { display:block; } }
+/* Location guides */
+.area-profile .guide-routes {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin: 1.15rem 0 .45rem;
+  padding: .8rem 0;
+  border-block: 1px solid #c9cfc5;
+}
+.guide-routes div + div { border-left: 1px solid #c9cfc5; padding-left: clamp(.85rem, 3vw, 2rem); }
+.guide-routes dt { font: 500 1rem/1.35 var(--pn-text); }
+.guide-routes a, .guide-note a, .guide-context a, .guide-listings a, .guide-references a {
+  color: #355144; text-underline-offset: .17em;
+}
+.guide-routes dd { margin: .25rem 0 0; color: #273f32; }
+.guide-routes dd strong { font: 480 clamp(1.35rem, 2.45vw, 1.8rem)/1.2 var(--pn-display); }
+.guide-routes dd span { display: block; margin-top: .13rem; font: 400 .96rem/1.4 var(--pn-text); }
+.area-section p.guide-note, .guide-context span, .guide-listings a {
+  font: 400 .9rem/1.46 var(--pn-text); color: #4c5c50;
+}
+.area-section .guide-note { margin: .55rem 0 .9rem; }
+.area-section + .area-section { margin-top: clamp(2.15rem, 4vw, 3rem); padding-top: 1.5rem; }
+.area-section h4 { color: #304b3b; font-size: 1.15rem; }
+.guide-table { width: 100%; margin: .5rem 0 .9rem; border-collapse: collapse; color: #2e4336; font: 400 1rem/1.4 var(--pn-text); }
+.guide-table caption { text-align: left; padding: 0 0 .65rem; font-weight: 500; }
+.guide-table th, .guide-table td { padding: .57rem .55rem; border-bottom: 1px solid #d5dad1; text-align: right; vertical-align: middle; }
+.guide-table thead th { background: #eaf0e8; font-size: .9rem; font-weight: 550; }
+.guide-table tbody th { font-weight: 450; }
+.guide-table tr > :first-child { text-align: left; }
+.guide-table td { white-space: nowrap; font-variant-numeric: tabular-nums; }
+.guide-disclosure { margin: 1rem 0 1.35rem; padding: .1rem 0; color: #2c4939; border-block: 1px solid #cad1c7; }
+.guide-disclosure summary { cursor: pointer; padding: .65rem 0; font: 500 1rem/1.4 var(--pn-text); }
+.guide-disclosure summary:focus-visible { outline: 2px solid #89683f; outline-offset: 2px; }
+.guide-listings { list-style: none; padding: 0; margin: .3rem 0 1.35rem; }
+.guide-listings li { margin: 0; padding: .6rem 0; border-top: 1px solid #d5dad1; color: #384c40; font: 400 1.03rem/1.52 var(--pn-text); }
+.guide-listings strong { color: #263d30; white-space: nowrap; margin-right: .25rem; }
+.guide-context { padding: .85rem 1rem; margin: 1.15rem 0; border-left: 2px solid #95a58e; background: #edf0e9; }
+.guide-context strong { color: #304637; font: 550 .99rem/1.4 var(--pn-text); }
+.area-section .guide-context p { margin: .2rem 0; font-size: .98rem; }
+.guide-scores { margin: 1.15rem 0; }
+.guide-scores > div { display: grid; grid-template-columns: minmax(9rem, 31%) 1fr; gap: .7rem; padding: .66rem 0; border-top: 1px solid #ced5ca; color: #32493a; }
+.guide-scores dt { font: 520 1.02rem/1.45 var(--pn-text); }
+.guide-scores dd { margin: 0; display: grid; grid-template-columns: 3.25rem 1fr; gap: .65rem; align-items: baseline; font: 400 1rem/1.45 var(--pn-text); }
+.guide-scores dd strong { white-space: nowrap; color: #294a38; font: 550 1.3rem/1.3 var(--pn-text); }
+.guide-scores dd small { font-size: .83rem; font-weight: 400; }
+.area-section .guide-verdict { margin-top: 1.3rem; padding-left: 1rem; border-left: 2px solid #93a287; font-size: 1.15rem; }
+.guide-references { margin-top: 1.85rem; }
+.guide-references ul { margin: .15rem 0 .85rem; padding-left: 1.25rem; font: 400 .94rem/1.5 var(--pn-text); }
+.guide-references li { margin: .28rem 0; }
+@media (min-width:48.01rem) {
+  .area-contents { max-height: calc(100dvh - var(--mast-height) - 2rem); overflow-y: auto; }
+}
+@media (max-width: 35rem) {
+  .guide-table { font-size: .93rem; }
+  .guide-table th, .guide-table td { padding: .53rem .35rem; }
+  .guide-scores > div { display: block; position: relative; }
+  .guide-scores dt { padding-right: 3.7rem; }
+  .guide-scores dd { display: block; margin-top: .25rem; }
+  .guide-scores dd strong { position: absolute; top: .56rem; right: 0; }
+}
