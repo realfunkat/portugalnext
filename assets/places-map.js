@@ -4,6 +4,8 @@
   const options = [...selector.options];
   const info = new Map(options.map(option => [option.value, {
     name: option.textContent,
+    guide: option.dataset.guide || option.value,
+    section: option.dataset.section || null,
     position: [Number(option.dataset.lat), Number(option.dataset.lng)]
   }]));
   const profile = () => document.querySelector('#area-profile');
@@ -39,8 +41,17 @@
       head: [...doc.querySelectorAll('head meta[name="description"], head link[rel="canonical"], head meta[property^="og:"], head script[type="application/ld+json"]')]
     };
   }
-  async function showPlace(slug, navigation) {
-    if (!info.has(slug)) return;
+  function placeAtAddress() {
+    const slug = location.pathname.split('/')[2] || 'praia-da-luz';
+    const section = location.hash.slice(1);
+    const local = section && info.get(section);
+    return local && local.guide === slug && local.section === section ? section : slug;
+  }
+
+  async function showPlace(key, navigation) {
+    const place = info.get(key);
+    if (!place) return;
+    const slug = place.guide;
     if (pending) pending.abort();
     const request = new AbortController();
     pending = request;
@@ -65,19 +76,21 @@
         page.head.forEach(node => document.head.append(document.importNode(node, true)));
       }
       selected = slug;
-      selector.value = slug;
-      selectMarker(slug);
+      selector.value = key;
+      selectMarker(key);
       if (navigation === 'select') {
-        if (location.pathname !== dest) history.pushState({place:slug}, '', dest);
-        document.getElementById('area-name').focus({preventScroll:true});
-        profile().scrollIntoView({block:'start'});
+        const url = dest + (place.section ? '#' + place.section : '');
+        if (location.pathname + location.hash !== url) history.pushState({place:key}, '', url);
+        const focusTarget = document.getElementById(place.section || 'area-name');
+        focusTarget.focus({preventScroll:true});
+        (place.section ? focusTarget : profile()).scrollIntoView({block:'start'});
       } else if (location.hash) {
         document.getElementById(location.hash.slice(1))?.scrollIntoView({block:'start'});
       }
       updateContents();
     } catch (error) {
       if (request.signal.aborted) return;
-      if (navigation === 'select') location.assign(dest + '#area-profile');
+      if (navigation === 'select') location.assign(dest + '#' + (place.section || 'area-profile'));
       else location.reload();
     } finally {
       if (pending === request) {
@@ -95,10 +108,10 @@
   }
   selector.addEventListener('change', () => showPlace(selector.value, 'select'));
   window.addEventListener('popstate', () => {
-    const slug = location.pathname.split('/')[2] || 'praia-da-luz';
-    if (info.has(slug)) showPlace(slug, 'history');
+    showPlace(placeAtAddress(), 'history');
   });
   updateContents();
+  selector.value = placeAtAddress();
   if (!window.L) return;
 
   const map = L.map('area-canvas', {
@@ -126,7 +139,7 @@
   const pins = [];
   for (const [slug, place] of info) {
     const label = document.createElement('a');
-    label.href = path(slug) + '#area-profile';
+    label.href = path(place.guide) + '#' + (place.section || 'area-profile');
     label.textContent = place.name;
     label.className = 'map-place';
     label.addEventListener('click', event => {
@@ -146,7 +159,7 @@
       icon:L.divIcon({className:'place-marker',html:contents,iconAnchor:[0,0],iconSize:[0,0]}),
       interactive:false,keyboard:false,autoPanOnFocus:false
     }).addTo(map);
-    pins.push({slug,position:place.position,label,leader,dot,marker});
+    pins.push({slug,position:place.position,local:!!place.section,label,leader,dot,marker});
   }
 
   // At overview scale several villages sit a few pixels apart. Place their
@@ -155,11 +168,13 @@
   function overlaps(a,b,margin) {
     return a.x < b.x+b.w+margin && a.x+a.w+margin > b.x && a.y < b.y+b.h+margin && a.y+a.h+margin > b.y;
   }
+  const localPinsVisible = () => map.getZoom() >= 12;
   function positionLabels() {
     const size = map.getSize();
     const occupied = [{x:0,y:0,w:54,h:103},{x:size.x-reset.offsetWidth-18,y:0,w:reset.offsetWidth+18,h:48}];
-    const points = pins.map(pin => map.latLngToContainerPoint(pin.position));
-    pins.forEach((pin,index) => {
+    const visiblePins = pins.filter(pin => !pin.local || localPinsVisible());
+    const points = visiblePins.map(pin => map.latLngToContainerPoint(pin.position));
+    visiblePins.forEach((pin,index) => {
       const pt=points[index];
       const shown=pt.x>=0 && pt.x<=size.x && pt.y>=0 && pt.y<=size.y;
       pin.label.hidden=pin.leader.hidden=!shown;
@@ -192,7 +207,38 @@
   function scheduleLabels(){
     if(!layoutFrame) layoutFrame=requestAnimationFrame(()=>{layoutFrame=0;positionLabels();});
   }
+  function updateLocalLayers() {
+    for (const pin of pins.filter(item => item.local)) {
+      if (localPinsVisible()) {
+        if (!map.hasLayer(pin.marker)) {
+          pin.marker.addTo(map);
+          pin.dot.addTo(map);
+        }
+      } else if (map.hasLayer(pin.marker)) {
+        pin.marker.remove();
+        pin.dot.remove();
+      }
+    }
+    scheduleLabels();
+  }
+  map.on('zoomend', updateLocalLayers);
+  updateLocalLayers();
+
+  document.addEventListener('click', event => {
+    const link = event.target.closest('a[data-local-map]');
+    if (!link || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || event.button !== 0) return;
+    const places = [...info.values()].filter(item => item.section && item.guide === selected);
+    if (!places.length) return;
+    event.preventDefault();
+    map.fitBounds(places.map(item => item.position), {padding:[40,30],maxZoom:15,animate:false});
+    frame.focus({preventScroll:true});
+    frame.scrollIntoView({block:'start'});
+  });
+
   selectMarker = slug => {
+    const place = info.get(slug);
+    if (place?.section) map.setView(place.position,15,{animate:false});
+    else if (place && !map.getBounds().contains(place.position)) fit();
     for(const pin of pins){
       const active=pin.slug===slug;
       if(active)pin.label.setAttribute('aria-current','true');
@@ -200,9 +246,9 @@
       pin.dot.setStyle({fillColor:active?'#ab783a':'#294938',radius:active?6:5});
     }
   };
-  selectMarker(selected);
+  selectMarker(selector.value || selected);
   map.on('move zoom resize',scheduleLabels);
   document.fonts?.ready.then(scheduleLabels);
-  map.on('resize', fit);
+  map.on('resize', scheduleLabels);
   positionLabels();
 })();

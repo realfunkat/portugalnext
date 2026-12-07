@@ -127,3 +127,13 @@
   .guide-scores dd { display: block; margin-top: .25rem; }
   .guide-scores dd strong { position: absolute; top: .56rem; right: 0; }
 }
+
+.area-section .neighbourhood-map-link { color:#294938; text-underline-offset:.2em; }
+.area-section h4[tabindex]:focus-visible { outline:2px solid #89683f; outline-offset:3px; }
+.area-section .luz-bay .scene-frame { aspect-ratio:2.08; }
+.area-section .luz-bay { margin-bottom:1.35rem; }
+@media (max-width: 48rem) {
+  .area-section .luz-bay .scene-frame { aspect-ratio:1.72; }
+  .place-picker { min-width:0; max-width:100%; }
+  .place-picker select { min-width:0; }
+}
