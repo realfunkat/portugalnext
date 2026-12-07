@@ -48,9 +48,13 @@
 .area-section p { margin:0 0 .75rem; color:#384c40; max-width:68ch; font:400 1.08rem/1.62 var(--pn-text); }
 .area-section .area-intro { font-size:clamp(1.18rem,1.6vw,1.36rem); line-height:1.5; }
 .area-section .place-scene { margin:1.2rem 0 0; display:block; min-height:0; }
-.area-section .scene-frame { aspect-ratio:2.05; }
+.area-section .scene-frame { aspect-ratio:16 / 9; }
 .area-section .scene-frame img { width:100%; height:100%; object-fit:cover; }
 .area-section figcaption { margin-top:.4rem; color:#586457; font:400 .88rem/1.45 var(--pn-text); }
+.area-section .photo-square { max-width:32rem; }
+.area-section .photo-square .scene-frame { aspect-ratio:1; }
+.area-section .photo-credit { display:block; margin-top:.16rem; font-size:.78rem; line-height:1.55; }
+.area-section .photo-credit a { color:inherit; text-decoration:underline; text-underline-offset:.16em; }
 .area-reading .sources { margin:1.7rem 0 1rem; }
 .area-reading .sources h3 { font:550 1.02rem/1.4 var(--pn-text); }
 .area-compare a { text-underline-offset:.2em; color:#315040; }
