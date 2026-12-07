@@ -65,3 +65,12 @@
 @media screen and (max-width: 55.999rem) {
   .advisory-layout { grid-template-columns: minmax(0, 1fr); }
 }
+
+/* The guide comes first in reading order. Its plan switcher sits on the left on wide screens. */
+@media screen and (min-width: 56rem) {
+  .residence-guide > .reading { grid-area: 1 / 2; }
+  .residence-guide > .section-sidebar { grid-area: 1 / 1; }
+}
+@media screen and (max-width: 55.999rem) {
+  .residence-guide > .section-sidebar { border-top: 1px solid var(--line); padding-top: 1.5rem; }
+}
