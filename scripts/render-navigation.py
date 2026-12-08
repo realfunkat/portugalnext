@@ -5,25 +5,10 @@ import re
 
 ROOT = Path(__file__).resolve().parent.parent
 SUBJECTS = [
-    ('life-in-the-algarve', 'Life in the Algarve', [('', [
-        ('Healthcare', '/life-in-the-algarve/healthcare/'),
-        ('Cost of living', '/life-in-the-algarve/cost-of-living/'),
-        ('Life through the seasons', '/life-in-the-algarve/through-the-seasons/'),
-        ('Community & safety', '/life-in-the-algarve/community-and-safety/'),
-        ('Travel & driving', '/life-in-the-algarve/travel/'),
-        ('Golf & clubs', '/life-in-the-algarve/golf-and-clubs/'),
-        ('Yachting & marinas', '/life-in-the-algarve/yachting-and-marinas/'),
-        ('Dining', '/life-in-the-algarve/dining/'),
-        ('Shopping & design', '/life-in-the-algarve/shopping-and-design/'),
-        ('Spas & wellness', '/life-in-the-algarve/spas-and-wellness/'),
-        ('Lisbon weekends', '/life-in-the-algarve/lisbon-weekends/')])]),
-    ('moving-to-portugal', 'Moving to Portugal', [('', [
-        ('Residence & visas', '/planning-your-move/residence-and-visas/'),
-        ('Personal tax residency', '/planning-your-move/personal-tax-residency/'),
-        ('Work & business', '/planning-your-move/work-and-business/'),
-        ('Schools & family', '/planning-your-move/schools-and-family/'),
-        ('Bringing pets', '/planning-your-move/pets/'),
-        ('Moving checklist', '/planning-your-move/moving-checklist/')])]),
+    ('Where to live', '/where-to-live/', 'where-to-live'),
+    ('Buying & owning a home', '/buying-your-home/', 'buying-and-owning'),
+    ('Life in the Algarve', '/life-in-the-algarve/', 'life-in-the-algarve'),
+    ('Moving to Portugal', '/planning-your-move/', 'moving-to-portugal'),
 ]
 ADVISORY = [('Our services', '/our-services/'), ('Team', '/team/'),
             ('Private enquiry', '/private-client-enquiry/#enquiry')]
@@ -33,22 +18,15 @@ def link(label, url, current):
     return f'<a href="{url}"{marker}>{escape(label)}</a>'
 
 def subjects(surface, current):
-    anchor = ' id="where-to-live"' if surface == 'home' else ''
-    active = ' aria-current="location"' if (current == '/where-to-live/' or current.startswith('/places/')) else ''
-    sections = [f'<a class="subject subject-page" href="/where-to-live/"{anchor}{active}>Where to live</a>']
-    anchor = ' id="buying-and-owning"' if surface == 'home' else ''
-    active = ' aria-current="page"' if current == '/buying-your-home/' else ''
-    sections.append(f'<a class="subject subject-page" href="/buying-your-home/"{anchor}{active}>Buying &amp; owning a home</a>')
-    for slug, title, groups in SUBJECTS:
-        blocks = []
-        for region, topics in groups:
-            heading = f'<p class="subject-region">{escape(region)}</p>' if region else ''
-            items = ''.join(f'<li>{link(label, url, current)}</li>' for label, url in topics)
-            blocks.append(f'<div>{heading}<ul>{items}</ul></div>')
+    sections = []
+    for label, url, slug in SUBJECTS:
         anchor = f' id="{slug}"' if surface == 'home' else ''
-        sections.append(f'<details class="subject" name="{surface}-subjects"{anchor}>'
-                        f'<summary>{escape(title)}</summary><div class="subject-topics">'
-                        + ''.join(blocks) + '</div></details>')
+        active = ''
+        if current == url:
+            active = ' aria-current="page"'
+        elif current.startswith(url) or (url == '/where-to-live/' and current.startswith('/places/')):
+            active = ' aria-current="location"'
+        sections.append(f'<a class="subject subject-page" href="{url}"{anchor}{active}>{escape(label)}</a>')
     return '\n'.join(sections)
 
 def fill(text, slot, content):
