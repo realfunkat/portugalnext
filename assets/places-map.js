@@ -114,16 +114,52 @@
   selector.value = placeAtAddress();
   if (!window.L) return;
 
-  const map = L.map('area-canvas', {
-    zoomSnap:.25, zoomDelta:1, minZoom:6.5, maxZoom:17,
-    maxBounds:[[36.45,-9.6],[37.95,-6.8]], maxBoundsViscosity:.85,
+  const canvas = document.querySelector('#area-canvas');
+  const region = L.latLngBounds([[36.45,-9.6],[37.95,-6.8]]);
+  const places = L.latLngBounds([...info.values()]
+    .filter(place => !place.section)
+    .map(place => place.position));
+  const desktopOverview = L.latLngBounds([[36.94,-9.02],[37.41,-7.39]]);
+  const map = L.map(canvas, {
+    center:places.getCenter(), zoom:8, zoomSnap:.25, zoomDelta:1, minZoom:6.5, maxZoom:17,
+    maxBounds:region, maxBoundsViscosity:.85, trackResize:false,
     scrollWheelZoom:false, zoomAnimation:false, markerZoomAnimation:false
   });
   map.on('focus', () => map.scrollWheelZoom.enable());
   map.on('blur', () => map.scrollWheelZoom.disable());
-  const bounds = [[36.94,-9.02],[37.41,-7.39]];
-  const fit = () => map.fitBounds(bounds, {padding:[12,12], animate:false});
-  fit();
+
+  const narrow = () => canvas.clientWidth < 700;
+  const overviewBounds = () => narrow() ? places : desktopOverview;
+  const padding = () => narrow() ? L.point(18,24) : L.point(12,12);
+  let overviewZoom;
+  function fit() {
+    map.fitBounds(overviewBounds(), {padding:padding(), animate:false});
+  }
+
+  // At the phone overview every place fits. Let a vertical swipe scroll the page.
+  // Zooming in restores map dragging and access to the surrounding region.
+  function updateOverview() {
+    const atOverview = narrow() && map.getZoom() <= overviewZoom;
+    const limits = atOverview ? places : region;
+    if (map.options.maxBounds !== limits) map.setMaxBounds(limits);
+    canvas.classList.toggle('map-overview', atOverview);
+    if (atOverview) map.dragging.disable();
+    else map.dragging.enable();
+  }
+
+  function refreshSize() {
+    if (!canvas.clientWidth || !canvas.clientHeight) return;
+    const wasOverview = overviewZoom === undefined || map.getZoom() === overviewZoom;
+    // Invalidate Leaflet's cached container size before fitting or laying out pins.
+    map.invalidateSize({animate:false});
+    map.setMinZoom(6.5);
+    overviewZoom = map.getBoundsZoom(overviewBounds(), false, padding().multiplyBy(2));
+    if (narrow()) map.setMinZoom(overviewZoom);
+    if (wasOverview) fit();
+    updateOverview();
+  }
+  refreshSize();
+  map.on('zoomend', updateOverview);
   const base = map.createPane('baseGeography');
   base.style.zIndex = '190';
   L.imageOverlay('/assets/algarve-basemap.svg', [[36.4,-10.6],[38.5,-5.7]], {pane:'baseGeography',interactive:false}).addTo(map);
@@ -231,7 +267,7 @@
     if (!places.length) return;
     event.preventDefault();
     map.fitBounds(places.map(item => item.position), {padding:[40,30],maxZoom:15,animate:false});
-    frame.focus({preventScroll:true});
+    map.getContainer().focus({preventScroll:true});
     frame.scrollIntoView({block:'start'});
   });
 
@@ -249,6 +285,17 @@
   selectMarker(selector.value || selected);
   map.on('move zoom resize',scheduleLabels);
   document.fonts?.ready.then(scheduleLabels);
-  map.on('resize', scheduleLabels);
+  let resizeFrame = 0;
+  function scheduleResize() {
+    if (resizeFrame) return;
+    resizeFrame = requestAnimationFrame(() => {
+      resizeFrame = 0;
+      refreshSize();
+      scheduleLabels();
+    });
+  }
+  if (window.ResizeObserver) new ResizeObserver(scheduleResize).observe(canvas);
+  else window.addEventListener('resize', scheduleResize);
+  window.addEventListener('pageshow', scheduleResize);
   positionLabels();
 })();
