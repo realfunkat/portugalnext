@@ -67,7 +67,7 @@ async function showResults(query) {
 
   status.textContent = "Searching…";
   try {
-    const response = await fetch("/assets/site-search-index.json?v=14");
+    const response = await fetch("/assets/site-search-index.json?v=15");
     if (!response.ok) throw new Error("Search index unavailable");
     const documents = await response.json();
     const matches = documents.map(doc => ({ doc, score: rank(doc, terms, phrase) }))
