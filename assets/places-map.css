@@ -30,7 +30,15 @@
 .place-picker { display:flex; gap:.6rem; align-items:center; color:#44594d; font:500 .95rem/1.4 var(--pn-text); }
 .place-picker select { max-width:100%; min-height:44px; padding:.4rem 1.65rem .4rem .6rem; font:450 1rem/1.4 var(--pn-text); color:#244137; background:#fffefa; border:1px solid #aeb8aa; border-radius:2px; }
 .map-caption small, .map-caption small a { font:400 .78rem/1.4 var(--pn-text); color:#54635a; }
-.map-frame:focus-within { outline-offset:2px; }
+/* Keep focus and anchor navigation from scrolling the clipped tile and marker panes. */
+.map-frame, .map-frame .leaflet-container { overflow: clip; }
+.map-frame:focus, #area-name:focus, .area-profile h4[tabindex="-1"]:focus { outline: none; }
+#area-name:focus-visible, .area-profile h4[tabindex="-1"]:focus-visible {
+  text-decoration: underline; text-decoration-color: #89683f;
+  text-decoration-thickness: 1px; text-underline-offset: .16em;
+}
+.area-canvas:focus-visible { outline: 2px solid #89683f; outline-offset: -2px; }
+.area-canvas.map-overview { touch-action: pan-y; }
 .map-frame :is(a,button):focus-visible, .area-contents a:focus-visible, .place-picker select:focus-visible { outline:2px solid #89683f; outline-offset:2px; }
 .area-profile { margin-top:clamp(1.6rem,3vw,2.4rem); padding-top:clamp(1.2rem,2.5vw,2rem); padding-bottom:3rem; border-top:1px solid #bac4b7; }
 .area-title { margin-bottom:clamp(1.3rem,3vw,2.3rem); }
@@ -66,6 +74,7 @@
   .area-contents .back-map { margin:0; border:0; }
   .area-canvas { height:clamp(19.5rem,47svh,25rem); }
   .map-place { padding:.28rem .4rem; }
+  .area-canvas .leaflet-tile-pane { filter: none; }
 }
 @media print { .area-contents, .map-reset, .place-picker { display:none; } .area-columns { display:block; } }
 /* Location guides */
@@ -129,7 +138,6 @@
 }
 
 .area-section .neighbourhood-map-link { color:#294938; text-underline-offset:.2em; }
-.area-section h4[tabindex]:focus-visible { outline:2px solid #89683f; outline-offset:3px; }
 .area-section .luz-bay .scene-frame { aspect-ratio:2.08; }
 .area-section .luz-bay { margin:0 0 1.15rem; }
 @media (max-width: 48rem) {
