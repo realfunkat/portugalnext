@@ -10,7 +10,8 @@ SUBJECTS = [
     ('Life in the Algarve', '/life-in-the-algarve/', 'life-in-the-algarve'),
     ('Moving to Portugal', '/planning-your-move/', 'moving-to-portugal'),
 ]
-ADVISORY = [('Our services', '/our-services/'), ('Team', '/team/'),
+ADVISORY = [('Our services', '/our-services/'), ('For homeowners', '/for-homeowners/'),
+            ('Team', '/team/'),
             ('Private enquiry', '/private-client-enquiry/#enquiry')]
 
 def link(label, url, current):

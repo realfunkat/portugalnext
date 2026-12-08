@@ -91,7 +91,15 @@
 .explore-card .draw-arrow { color: var(--olive); flex-shrink: 0; }
 .explore-card:hover h3, .explore-card:focus-visible h3 { text-decoration: underline; text-underline-offset: .2em; }
 .residence-visit { background: #eeeae0; }
-.visit-layout { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(2rem,7vw,7.4rem); align-items: center; }
+.service-paths {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(2rem, 5vw, 5rem);
+}
+.service-paths .visit-copy { display: flex; flex-direction: column; align-items: flex-start; }
+.service-paths img { width: 100%; height: auto; aspect-ratio: 2.4; object-fit: cover; margin-bottom: 1.2rem; }
+.service-paths h2 { font-size: clamp(1.8rem, 3vw, 2.6rem); text-wrap: balance; }
+.service-paths .arrow-link { margin-top: auto; }
 .visit-figure img { width: 100%; aspect-ratio: 5 / 3.7; object-fit: cover; }
 .visit-figure figcaption { margin-top: .55rem; color: var(--muted); font-size: .83rem; }
 .visit-copy .residence-kicker { color: var(--olive); margin-bottom: .7rem; }
@@ -104,7 +112,7 @@
 .residence-team h2 { margin-top: .65rem; }
 .residence-team .residence-kicker { color: #dce2cf; }
 @media (max-width: 43rem) {
-  .explore-grid, .visit-layout { grid-template-columns: minmax(0,1fr); gap: 1.7rem; }
+  .explore-grid, .service-paths { grid-template-columns: minmax(0,1fr); gap: 1.7rem; }
   .explore-image { aspect-ratio: 1.85; }
   .explore-card h3 { font-size: 1.5rem; }
   .moving-note { flex-wrap: wrap; gap: .5rem; }
