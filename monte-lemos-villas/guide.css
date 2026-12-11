@@ -1,41 +1,33 @@
 .villa-guide {
   --forest: #24473e;
-  --sand: #ede8dc;
 }
 .villa-wayfinding { padding-block: .9rem; }
 .villa-wayfinding .guide-crumb { margin: 0; }
 .villa-mobile { display: none; }
+.villa-layout { padding-top: clamp(.85rem, 2vw, 1.65rem); }
+.villa-reading h1 {
+  margin: 0 0 .85rem;
+  font: 450 clamp(1.65rem, 2.45vw, 2.1rem)/1.18 var(--pn-display);
+  letter-spacing: -.025em;
+}
+.villa-photo img { width: 100%; max-height: 21rem; object-fit: cover; }
+.villa-photo figcaption { margin-top: .4rem; color: var(--muted); font-size: .9rem; }
 .villa-reading { min-width: 0; }
 .villa-reading > .section { padding-block: clamp(1.7rem, 3vw, 2.8rem); border-bottom: 1px solid var(--line); }
 .villa-reading > .section:first-child { padding-top: 0; }
+.villa-reading h2 { font-size: clamp(1.25rem, 1.8vw, 1.55rem); }
+.villa-reading h3 { font-size: 1.15rem; }
 .villa-reading .spread > h2 { margin-bottom: 1rem; }
 .villa-reading .copy > * + * { margin-top: 1rem; }
 .villa-reading .copy h3:not(:first-child) { margin-top: 1.65rem; }
 .villa-reading p { max-width: 74ch; }
-.villa-guide .hero { background: var(--forest); color: #fffefa; }
-.hero-inner { max-width: 100rem; margin: auto; display: grid; grid-template-columns: minmax(0,.82fr) minmax(0,1.18fr); min-height: 27rem; }
-.hero-copy { display: flex; flex-direction: column; justify-content: center; align-items: flex-start; gap: .95rem; padding: clamp(2rem,4vw,4rem) var(--gutter) clamp(2rem,4vw,4rem) max(var(--gutter), calc((100vw - var(--page-width)) / 2)); }
-.hero-copy h1 { font-size: clamp(2.8rem,5vw,4.7rem); color: inherit; }
-.hero-copy .eyebrow { color: #dae5dc; }
-.hero-copy p:not(.eyebrow) { color: #e4e8df; max-width: 35ch; font-size: 1.15rem; }
-.hero-image { position: relative; min-width: 0; background: #687b70; }
-.hero-image img { position: absolute; width: 100%; height: 100%; object-fit: cover; }
-.hero-image figcaption { position: absolute; bottom: .65rem; right: .7rem; max-width: 90%; background: #162922d9; color: #fff; padding: .18rem .55rem; font-size: .8rem; }
 .action { display: inline-flex; align-items: center; gap: 1rem; background: var(--forest); color: white; padding: .73rem 1.15rem; border: 1px solid var(--forest); border-radius: 3px; text-decoration: none; font: 550 1rem/1.3 var(--pn-text); cursor: pointer; }
 .action:hover { background: #315246; color: white; }
-.hero .action { background: var(--paper); color: var(--forest); border-color: var(--paper); margin-top: .55rem; }
-.subhead { background: var(--sand); padding-block: clamp(2rem,4vw,3.8rem); }
-.subhead h1 { margin: .45rem 0 .75rem; }
-.subhead p:last-child { color: var(--muted); max-width: 66ch; font-size: 1.15rem; }
-.facts { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); margin: 0; border-bottom: 1px solid var(--line); }
+.facts { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); margin: 1.15rem 0; border-bottom: 1px solid var(--line); }
 .facts div { padding: .1rem .75rem 1.2rem 0; }
 .facts dt { font: 450 .95rem/1.4 var(--pn-text); color: var(--muted); }
 .facts dd { margin: 0; font: 400 clamp(1.5rem,3vw,2.4rem)/1.2 var(--pn-display); }
-.directory { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); column-gap: 2rem; }
-.directory a { display: block; text-decoration: none; border-top: 1px solid var(--line); padding: 1rem 0; }
-.directory a:hover strong { text-decoration: underline; }
-.directory strong { display: block; font: 400 1.45rem/1.25 var(--pn-display); }
-.directory span, .notes { color: var(--muted); font-size: .97rem; }
+.notes { color: var(--muted); font-size: .97rem; }
 .sources { margin-top: 1.2rem; display: flex; flex-wrap: wrap; gap: .3rem 1.15rem; font-size: .95rem; color: var(--muted); }
 .plans { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 1.25rem; margin-block: 1.3rem; }
 .drawing { min-width: 0; }
@@ -76,19 +68,17 @@
   .villa-layout .section-sidebar { display: none; }
   .villa-mobile { display: block; margin-top: .5rem; border-top: 1px solid var(--line); }
   .villa-mobile > summary { padding-block: .6rem; min-height: 44px; }
+  .villa-mobile > summary span { color: var(--muted); font-weight: 400; }
   .villa-mobile nav ul { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); }
   .villa-mobile li a { min-height: 44px; }
   .villa-wayfinding { padding-block: .65rem 0; }
 }
 @media (max-width: 43rem) {
-  .hero-inner { display: flex; flex-direction: column-reverse; min-height: auto; }
-  .hero-image { height: clamp(12rem,46vw,20rem); }
-  .hero-copy { padding: 1.65rem var(--gutter) 2rem; gap: .7rem; }
   .contact-grid { display: block; }
   .contact-grid aside { margin-top: 2rem; border-top: 1px solid var(--line); padding-top: 1.4rem; }
 }
 @media (max-width: 32rem) {
-  .directory, .pair, .plans { grid-template-columns: 1fr; }
+  .pair, .plans { grid-template-columns: 1fr; }
   .facts dt { font-size: .82rem; }
   .facts dd { font-size: 1.4rem; }
   .render-grid:not(.photo-grid) { grid-template-columns: repeat(2,minmax(0,1fr)); }
