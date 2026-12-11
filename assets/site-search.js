@@ -47,6 +47,12 @@ function resultItem(doc) {
   const link = document.createElement("a");
   link.href = doc.url;
   link.textContent = doc.title;
+  if (doc.newWindow) {
+    link.target = "_blank";
+    link.rel = "noopener";
+    link.setAttribute("aria-label", doc.title + " (opens in a new tab)");
+    link.append(" ↗");
+  }
   heading.append(link);
   item.append(heading);
   if (doc.description) {
@@ -67,7 +73,7 @@ async function showResults(query) {
 
   status.textContent = "Searching…";
   try {
-    const response = await fetch("/assets/site-search-index.json?v=15");
+    const response = await fetch("/assets/site-search-index.json?v=16");
     if (!response.ok) throw new Error("Search index unavailable");
     const documents = await response.json();
     const matches = documents.map(doc => ({ doc, score: rank(doc, terms, phrase) }))
