@@ -25,7 +25,7 @@ def subjects(surface, current):
         active = ''
         if current == url:
             active = ' aria-current="page"'
-        elif current.startswith(url) or (url == '/where-to-live/' and current.startswith('/places/')):
+        elif current.startswith(url) or (url == '/where-to-live/' and current.startswith(('/places/', '/monte-lemos-villas/'))):
             active = ' aria-current="location"'
         sections.append(f'<a class="subject subject-page" href="{url}"{anchor}{active}>{escape(label)}</a>')
     return '\n'.join(sections)
